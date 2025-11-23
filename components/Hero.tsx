@@ -1,10 +1,11 @@
 // components/Hero.tsx
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
   return (
     <section className="bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 py-16 md:flex-row md:items-center md:py-24">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-10 px-4 py-16 md:flex-row md:items-center md:py-24">
         {/* Left: text */}
         <div className="flex-1 space-y-6">
           <p className="text-xs uppercase tracking-[0.25em] text-muted">
@@ -38,12 +39,17 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: simple placeholder box for now */}
-        <div className="flex-1">
-          <div className="h-64 w-full rounded-3xl border border-dashed border-border bg-white/70 shadow-sm md:h-80" />
-          <p className="mt-3 text-xs text-muted">
-            Image placeholder – we&apos;ll add a cozy stock photo later.
-          </p>
+        {/* Right: hero image as a vertical card */}
+        <div className="flex-1 flex justify-center md:justify-end">
+          <div className="relative w-64 h-80 md:w-80 md:h-[26rem] overflow-hidden rounded-3xl border border-border bg-border/30 shadow-md">
+            <Image
+              src="/basket1.webp"
+              alt="Cozy Mano gift basket"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>

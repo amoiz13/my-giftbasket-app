@@ -1,9 +1,13 @@
 // components/PrebuiltBaskets.tsx
+"use client";
+
+import { useCart } from "./CartContext";
 
 const baskets = [
   {
     id: "small",
     name: "Small Basket",
+    price: 1200,
     tagline: "A little something thoughtful.",
     href: "/small",
     image:
@@ -13,6 +17,7 @@ const baskets = [
   {
     id: "medium",
     name: "Medium Basket",
+    price: 2400,
     tagline: "Balanced, cozy and generous.",
     href: "/medium",
     image:
@@ -22,6 +27,7 @@ const baskets = [
   {
     id: "large",
     name: "Large Basket",
+    price: 3900,
     tagline: "Our fullest, most luxurious option.",
     href: "/large",
     image:
@@ -37,6 +43,8 @@ const baskets = [
 ];
 
 export default function PrebuiltBaskets() {
+  const { addItem } = useCart();
+
   return (
     <section
       id="prebuilt"
@@ -72,10 +80,13 @@ export default function PrebuiltBaskets() {
                     {basket.name}
                   </h3>
                   <p className="text-sm text-muted">{basket.tagline}</p>
+                  <p className="mt-2 text-sm font-semibold text-primary">
+                    ₹{basket.price.toLocaleString()}
+                  </p>
                 </div>
               </div>
 
-              {/* Hover overlay: contents + link */}
+              {/* Hover overlay: contents + Add to cart */}
               <div className="absolute inset-0 flex flex-col justify-between bg-background/95 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-foreground mb-2">
@@ -91,14 +102,24 @@ export default function PrebuiltBaskets() {
                   </ul>
                 </div>
                 <div className="border-t border-border p-6">
-  <a
-    href={basket.href}
-    className="block w-full text-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary/90"
-  >
-    More details →
-  </a>
-</div>
-
+                  <button
+                    onClick={() =>
+                      addItem(
+                        {
+                          id: basket.id,
+                          name: basket.name,
+                          price: basket.price,
+                          image: basket.image,
+                          type: "prebuilt",
+                        },
+                        1
+                      )
+                    }
+                    className="block w-full text-center rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary/90"
+                  >
+                    Add to cart
+                  </button>
+                </div>
               </div>
             </div>
           ))}
